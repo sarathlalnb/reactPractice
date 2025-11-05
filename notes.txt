@@ -1,0 +1,142 @@
+React is a JavaScript library for building user interfaces.
+
+
+React allows us to create reusable UI components.
+
+components are building blocks of a react application.
+
+React was developed by the Facebook Software Engineer Jordan Walke.
+
+
+React creates a VIRTUAL DOM in memory.
+
+Instead of manipulating the browser's DOM directly, React creates a virtual DOM in memory,
+then compares new dom with the previous one and identifies the changes
+and it updates only the changes into the real dom.
+
+
+diffing :- it is the procces of comparing the virtual dom with the previous one, the algorithm used for comparing is diffing algorithm
+
+reconcilation:- it is the procces of updating the changes after diffing to the real dom.
+
+
+-> React uses jsx to code
+
+jsx is the extension of JavaScript to write html in it.
+-> uses className for class selector
+-> htmlFor for using for in html
+-> Camel casing is used for attributes
+-> every tag must have a parent (div,section...)
+-> empty fragments (<> </>) can also be used as parent tag
+-> if there is no content to be given in the tags we can declare it as self closing tag
+
+
+
+-> npm create vite@latest
+
+
+-> File and Folder structure of react application
+
+-> vite.config.js ->  configurartion file for vite
+->readme ->  contains details about the project
+-> package.json :- Configuration file of npm, contains metadata about the project
+-> node_modules :- stores the installed files and folders of dependecies
+-> package-lock.json :- maintains a record for all the dependecies installed and stored in the node_modules
+-> eslint.config.js :- configurartion file for eslint
+
+eslint is a static code analysis tool for JavaScript that identifies and reports on problematic patterns in code to help developers find and fix errors and improve consistency
+
+-> .gitignore :- a file to specify what all things are not needed to be added in git.
+
+public :- store the files that are available to anyone.
+
+
+
+We can style in 4 ways
+
+1. External css :- import the css file and use
+2. Internal CSS :- Create a object for styling , property and value as key value pair, style using style attributes
+3. Inline styling :- using style attribute
+4. module styling :- creating seperate file for storing classes and import in one variable and use using className attribute
+
+
+
+-> Event Handling
+
+1. function calling withound argument -> {functionName} -> paranthesis is not needed
+
+2. function calling with argument -> {()=>functionName(args)} 
+
+
+
+-> Components In React
+
+1. Class Based components :- Statefull Components
+
+1. Mounting :- 
+        1.Constructor :- State
+        2.getDerivedStateFromProps :- Get the data from props to that components
+        3.Render :- 
+        4. ComponentDidMount 
+2. updating :-
+        1.getDerivedStateFromProps
+        2.ShouldComponentUpdate
+        3.Render
+        4.GetSnapshotBeforeUpdate
+        5.ComponentDidUpdate
+3. Unmounting
+        1.ComponentWillUnmount
+
+
+
+onChange - Onchange is a event handler used to detect and respons to changes in elements (Input Elements)
+
+
+2. Functional Components :- Stateless ComponentDidMount
+
+
+    1. Hooks are used to provide lufecycle methods and state management in Functional Component, released in 16.8 - 2019
+
+    2.Every Hooks starts with use keyword
+
+    3. Hooks are predefined functions
+
+    4. We can create our own hooks in react, these are called as custom hooks. 
+
+
+State :- Data that can change over time and rerender the UI(Dynamic Data)
+
+    1. UseState Hook :- Usestate Hook is used to allow functional components to create and manage state
+
+        const [variableName,setVariableName] = Usestate(Initial Value)
+
+
+props :- In React, "props" (short for properties) are a mechanism for passing data from a parent component to a child component.
+
+props drilling :- Prop drilling refers to the practice of passing data through several layers of nested components in React.
+
+
+-> useEffect
+
+The useEffect Hook allows you to perform side effects in your components.
+
+Some examples of side effects are: fetching data, directly updating the DOM, and timers.
+
+useEffect accepts two arguments.
+
+useEffect(<function>, <dependency>)
+
+    1. No dependency passed:- Runs on every render 
+    2. An empty array: - Runs only on the first render
+    3. Props or state values in the array :- Runs on the first render and any time any dependency value changes
+    
+
+-> To Implement Routing in react we need to use external packages
+
+-> react-router-dom is one of the mostly used package
+
+   -> Steps
+        1. Install react-router-dom - npm i react-router-dom
+        2. Wrap App selector inside the broswer router at main.jsx
+        3. Inside App Component declare Routes for implementing each Route
+        4. Inside Routes declare each Route with 2 attributes path and element
